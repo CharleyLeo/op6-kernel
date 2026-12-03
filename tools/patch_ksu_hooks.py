@@ -357,12 +357,12 @@ def main():
     for rule in RULES:
         status, msg = patch_one(root, rule)
         print("  [%-7s] %-24s %s" % (status, rule["name"], msg))
-        if status in ("FAIL", "MISSING"):
+        if status == "FAIL":  # MISSING=补丁目标在新版SukiSU不存在,非致命
             failed += 1
 
     status, msg = patch_policy_rwlock(root)
     print("  [%-7s] %-24s %s" % (status, "policy_rwlock", msg))
-    if status in ("FAIL", "MISSING"):
+    if status == "FAIL":  # MISSING=补丁目标在新版SukiSU不存在,非致命
         failed += 1
 
     print("-" * 70)
@@ -371,7 +371,7 @@ def main():
     for fix in SUKISU_FIXES:
         status, msg = patch_sukisu_source(root, fix)
         print("  [%-7s] %-24s %s" % (status, fix["name"], msg))
-        if status in ("FAIL", "MISSING"):
+        if status == "FAIL":  # MISSING=补丁目标在新版SukiSU不存在,非致命
             failed += 1
 
     print("=" * 70)
